@@ -1,0 +1,44 @@
+{"criterio_def":"Criterio virológico","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":40777,"porcentaje_nacional":18.46}
+{"criterio_def":"Criterio SINADEF","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":31275,"porcentaje_nacional":14.16}
+{"criterio_def":"Criterio virológico","grupo_etario":"03_ADULTO_30_59","total_casos":24510,"porcentaje_nacional":11.09}
+{"criterio_def":"Criterio serológico","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":21835,"porcentaje_nacional":9.88}
+{"criterio_def":"Criterio SINADEF","grupo_etario":"03_ADULTO_30_59","total_casos":18054,"porcentaje_nacional":8.17}
+{"criterio_def":"Criterio virológico","grupo_etario":"05_LONGEVO_80_MAS","total_casos":17746,"porcentaje_nacional":8.03}
+{"criterio_def":"Criterio SINADEF","grupo_etario":"05_LONGEVO_80_MAS","total_casos":15501,"porcentaje_nacional":7.02}
+{"criterio_def":"Criterio serológico","grupo_etario":"03_ADULTO_30_59","total_casos":12230,"porcentaje_nacional":5.54}
+{"criterio_def":"Criterio serológico","grupo_etario":"05_LONGEVO_80_MAS","total_casos":8165,"porcentaje_nacional":3.70}
+{"criterio_def":"Criterio investigación Epidemiológica","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":5542,"porcentaje_nacional":2.51}
+{"criterio_def":"Criterio clínico","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":3601,"porcentaje_nacional":1.63}
+{"criterio_def":"Criterio investigación Epidemiológica","grupo_etario":"03_ADULTO_30_59","total_casos":2930,"porcentaje_nacional":1.33}
+{"criterio_def":"Criterio radiológico","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":2614,"porcentaje_nacional":1.18}
+{"criterio_def":"Criterio clínico","grupo_etario":"03_ADULTO_30_59","total_casos":2371,"porcentaje_nacional":1.07}
+{"criterio_def":"Criterio clínico","grupo_etario":"05_LONGEVO_80_MAS","total_casos":2270,"porcentaje_nacional":1.03}
+{"criterio_def":"Criterio investigación Epidemiológica","grupo_etario":"05_LONGEVO_80_MAS","total_casos":2105,"porcentaje_nacional":0.95}
+{"criterio_def":"Criterio radiológico","grupo_etario":"03_ADULTO_30_59","total_casos":1250,"porcentaje_nacional":0.57}
+{"criterio_def":"Criterio radiológico","grupo_etario":"05_LONGEVO_80_MAS","total_casos":1175,"porcentaje_nacional":0.53}
+{"criterio_def":"Criterio nexo epidemiológico","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":1048,"porcentaje_nacional":0.47}
+{"criterio_def":"Criterio SINADEF","grupo_etario":"02_JOVEN_18_29","total_casos":948,"porcentaje_nacional":0.43}
+{"criterio_def":"Criterio virológico","grupo_etario":"02_JOVEN_18_29","total_casos":947,"porcentaje_nacional":0.43}
+{"criterio_def":"Criterio nexo epidemiológico","grupo_etario":"03_ADULTO_30_59","total_casos":688,"porcentaje_nacional":0.31}
+{"criterio_def":"Criterio virológico","grupo_etario":"01_MENOR_18","total_casos":577,"porcentaje_nacional":0.26}
+{"criterio_def":"Criterio serológico","grupo_etario":"02_JOVEN_18_29","total_casos":490,"porcentaje_nacional":0.22}
+{"criterio_def":"Criterio SINADEF","grupo_etario":"01_MENOR_18","total_casos":420,"porcentaje_nacional":0.19}
+{"criterio_def":"Criterio nexo epidemiológico","grupo_etario":"05_LONGEVO_80_MAS","total_casos":415,"porcentaje_nacional":0.19}
+{"criterio_def":"Criterio clínico","grupo_etario":"02_JOVEN_18_29","total_casos":415,"porcentaje_nacional":0.19}
+{"criterio_def":"Criterio clínico","grupo_etario":"01_MENOR_18","total_casos":337,"porcentaje_nacional":0.15}
+{"criterio_def":"Criterio serológico","grupo_etario":"01_MENOR_18","total_casos":190,"porcentaje_nacional":0.09}
+{"criterio_def":"Criterio investigación Epidemiológica","grupo_etario":"02_JOVEN_18_29","total_casos":139,"porcentaje_nacional":0.06}
+{"criterio_def":"NotiCovid","grupo_etario":"05_LONGEVO_80_MAS","total_casos":75,"porcentaje_nacional":0.03}
+{"criterio_def":"Criterio investigación Epidemiológica","grupo_etario":"01_MENOR_18","total_casos":67,"porcentaje_nacional":0.03}
+{"criterio_def":"Criterio radiológico","grupo_etario":"02_JOVEN_18_29","total_casos":58,"porcentaje_nacional":0.03}
+{"criterio_def":"NotiCovid","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":39,"porcentaje_nacional":0.02}
+{"criterio_def":"Criterio nexo epidemiológico","grupo_etario":"02_JOVEN_18_29","total_casos":38,"porcentaje_nacional":0.02}
+{"criterio_def":"Criterio nexo epidemiológico","grupo_etario":"01_MENOR_18","total_casos":26,"porcentaje_nacional":0.01}
+{"criterio_def":"Criterio radiológico","grupo_etario":"01_MENOR_18","total_casos":16,"porcentaje_nacional":0.01}
+{"criterio_def":"NotiCovid","grupo_etario":"03_ADULTO_30_59","total_casos":13,"porcentaje_nacional":0.01}
+{"criterio_def":"sinadef","grupo_etario":"05_LONGEVO_80_MAS","total_casos":6,"porcentaje_nacional":0.00}
+{"criterio_def":"sinadef","grupo_etario":"04_ADULTO_MAYOR_60_79","total_casos":5,"porcentaje_nacional":0.00}
+{"criterio_def":"sinadef","grupo_etario":"03_ADULTO_30_59","total_casos":4,"porcentaje_nacional":0.00}
+{"criterio_def":"NotiCovid","grupo_etario":"01_MENOR_18","total_casos":4,"porcentaje_nacional":0.00}
+{"criterio_def":"sinadef","grupo_etario":"01_MENOR_18","total_casos":1,"porcentaje_nacional":0.00}
+{"criterio_def":"NotiCovid","grupo_etario":"02_JOVEN_18_29","total_casos":1,"porcentaje_nacional":0.00}

@@ -1,0 +1,9 @@
+target/
+project/target/
+project/project/
+.bsp/
+.idea/
+.vscode/
+__pycache__/
+*.csv
+!outputs/training_losses.csv

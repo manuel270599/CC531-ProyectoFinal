@@ -1,0 +1,49 @@
+=== REGISTROS CARGADOS DESDE BD LOGICA covid_pnda_2026: 220918 ===
+
+>>> ENTRENANDO MODELO 1: MULTILAYER PERCEPTRON (MLP) <<<
+  [MLP] Epoca  1/20 - Loss MSE: 0,500000
+  [MLP] Epoca  5/20 - Loss MSE: 0,495109
+  [MLP] Epoca 10/20 - Loss MSE: 0,494456
+  [MLP] Epoca 15/20 - Loss MSE: 0,494405
+  [MLP] Epoca 20/20 - Loss MSE: 0,494403
+
+>>> ENTRENANDO MODELO 2: SUPPORT VECTOR REGRESSION / SVM (SVR) <<<
+  [SVR] Iteracion  1/20 - Loss Huber: 4032,710264
+  [SVR] Iteracion  5/20 - Loss Huber: 2619,914931
+  [SVR] Iteracion 10/20 - Loss Huber: 384,312976
+  [SVR] Iteracion 15/20 - Loss Huber: 33,776853
+  [SVR] Iteracion 20/20 - Loss Huber: 14,695410
+
+>>> ENTRENANDO MODELO 3: RANDOM FOREST (RF) <<<
+  [RF] Arboles:  5 - RMSE Test: 15,710327
+  [RF] Arboles: 10 - RMSE Test: 15,706502
+  [RF] Arboles: 15 - RMSE Test: 15,700130
+  [RF] Arboles: 20 - RMSE Test: 15,704481
+  [RF] Arboles: 25 - RMSE Test: 15,702131
+
+>>> ENTRENANDO MODELO 4: K-NEAREST NEIGHBORS DISTRIBUIDO (KNN) <<<
+  [KNN] Vecinos K= 3 - RMSE Validacion: 18,481460
+  [KNN] Vecinos K= 5 - RMSE Validacion: 16,963928
+  [KNN] Vecinos K= 7 - RMSE Validacion: 16,410006
+  [KNN] Vecinos K= 9 - RMSE Validacion: 16,057952
+  [KNN] Vecinos K=11 - RMSE Validacion: 15,919059
+
+==================================================================================
+TABLA 1: METRICAS DE REGRESION (PREDICCION DE EDAD AL FALLECIMIENTO) + TIEMPOS
+==================================================================================
+| Modelo                 | RMSE       | MAE        | R2         | Tiempo (s)   |
+|------------------------|------------|------------|------------|--------------|
+| Multilayer Perceptron  |    15,7424 |    12,3878 |     0,0141 |        69,94 |
+| Support Vector Reg.    |    15,8296 |    12,3857 |     0,0032 |       137,26 |
+| Random Forest          |    15,7021 |    12,3475 |     0,0192 |       153,94 |
+| KNN Distribuido (K=7)  |    16,4100 |    12,9635 |    -0,1234 |        45,18 |
+
+==================================================================================
+TABLA 2: METRICAS DE CLASIFICACION (PREDICCION CRITERIO VIROLOGICO) + TIEMPOS
+==================================================================================
+| Modelo                 | Accuracy   | F1-Score   | Precision  | Recall     | Tiempo (s)   |
+|------------------------|------------|------------|------------|------------|--------------|
+| Multilayer Perceptron  |     0,6188 |     0,4731 |     0,3830 |     0,6188 |        69,94 |
+| Support Vector Machine |     0,6479 |     0,5813 |     0,6439 |     0,6479 |       137,26 |
+| Random Forest          |     0,6856 |     0,6889 |     0,6967 |     0,6856 |       153,94 |
+| KNN Distribuido (K=7)  |     0,6320 |     0,6420 |     0,6398 |     0,6320 |        45,18 |

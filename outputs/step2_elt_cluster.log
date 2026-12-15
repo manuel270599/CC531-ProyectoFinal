@@ -1,0 +1,57 @@
+=== 1. LECTURA CSV CRUDO DESDE HDFS Y CONVERSION A PARQUET ===
+Registros crudos leidos: 220918
+=== 2. CREACION DE BASE DE DATOS LOGICA EN HIVE METASTORE ===
+=== 3. LIMPIEZA, ESTANDARIZACION E INGENIERIA DE VARIABLES ===
+=== REGISTROS LIMPIOS GUARDADOS EN fact_fallecidos_covid: 220918 ===
++------------+---------+----------------+-------------+---------------------+
+|departamento|sexo     |total_fallecidos|edad_promedio|total_adultos_mayores|
++------------+---------+----------------+-------------+---------------------+
+|LIMA        |MASCULINO|61729           |65.54        |41619                |
+|LIMA        |FEMENINO |35912           |67.87        |26418                |
+|PIURA       |MASCULINO|8314            |65.96        |5855                 |
+|CALLAO      |MASCULINO|7048            |65.89        |4843                 |
+|LA LIBERTAD |MASCULINO|6984            |66.31        |4821                 |
+|AREQUIPA    |MASCULINO|6196            |67.01        |4365                 |
+|LAMBAYEQUE  |MASCULINO|5974            |66.24        |4165                 |
+|ICA         |MASCULINO|5613            |65.59        |3748                 |
+|PIURA       |FEMENINO |4938            |67.05        |3611                 |
+|JUNIN       |MASCULINO|4889            |65.45        |3312                 |
++------------+---------+----------------+-------------+---------------------+
+only showing top 10 rows
+
++---------+--------+-------------+--------------+----------+
+|anio_fall|mes_fall|ola_pandemica|fallecidos_mes|edad_media|
++---------+--------+-------------+--------------+----------+
+|2020     |3       |1            |181           |61.01     |
+|2020     |4       |1            |5134          |65.31     |
+|2020     |5       |1            |16363         |66.26     |
+|2020     |6       |1            |17462         |66.14     |
+|2020     |7       |1            |18501         |66.46     |
+|2020     |8       |1            |17668         |66.5      |
+|2020     |9       |1            |8437          |67.18     |
+|2020     |10      |1            |4471          |67.09     |
+|2020     |11      |1            |3229          |67.42     |
+|2020     |12      |1            |3885          |67.72     |
+|2021     |1       |2            |11175         |66.94     |
+|2021     |2       |2            |18645         |65.78     |
++---------+--------+-------------+--------------+----------+
+only showing top 12 rows
+
++-------------------------------------+---------------------+-----------+-------------------+
+|criterio_def                         |grupo_etario         |total_casos|porcentaje_nacional|
++-------------------------------------+---------------------+-----------+-------------------+
+|Criterio virológico                  |04_ADULTO_MAYOR_60_79|40777      |18.46              |
+|Criterio SINADEF                     |04_ADULTO_MAYOR_60_79|31275      |14.16              |
+|Criterio virológico                  |03_ADULTO_30_59      |24510      |11.09              |
+|Criterio serológico                  |04_ADULTO_MAYOR_60_79|21835      |9.88               |
+|Criterio SINADEF                     |03_ADULTO_30_59      |18054      |8.17               |
+|Criterio virológico                  |05_LONGEVO_80_MAS    |17746      |8.03               |
+|Criterio SINADEF                     |05_LONGEVO_80_MAS    |15501      |7.02               |
+|Criterio serológico                  |03_ADULTO_30_59      |12230      |5.54               |
+|Criterio serológico                  |05_LONGEVO_80_MAS    |8165       |3.70               |
+|Criterio investigación Epidemiológica|04_ADULTO_MAYOR_60_79|5542       |2.51               |
+|Criterio clínico                     |04_ADULTO_MAYOR_60_79|3601       |1.63               |
+|Criterio investigación Epidemiológica|03_ADULTO_30_59      |2930       |1.33               |
++-------------------------------------+---------------------+-----------+-------------------+
+only showing top 12 rows
+

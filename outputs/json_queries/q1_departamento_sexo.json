@@ -1,0 +1,53 @@
+{"departamento":"LIMA","sexo":"MASCULINO","total_fallecidos":61729,"edad_promedio":65.54,"total_adultos_mayores":41619}
+{"departamento":"LIMA","sexo":"FEMENINO","total_fallecidos":35912,"edad_promedio":67.87,"total_adultos_mayores":26418}
+{"departamento":"PIURA","sexo":"MASCULINO","total_fallecidos":8314,"edad_promedio":65.96,"total_adultos_mayores":5855}
+{"departamento":"CALLAO","sexo":"MASCULINO","total_fallecidos":7048,"edad_promedio":65.89,"total_adultos_mayores":4843}
+{"departamento":"LA LIBERTAD","sexo":"MASCULINO","total_fallecidos":6984,"edad_promedio":66.31,"total_adultos_mayores":4821}
+{"departamento":"AREQUIPA","sexo":"MASCULINO","total_fallecidos":6196,"edad_promedio":67.01,"total_adultos_mayores":4365}
+{"departamento":"LAMBAYEQUE","sexo":"MASCULINO","total_fallecidos":5974,"edad_promedio":66.24,"total_adultos_mayores":4165}
+{"departamento":"ICA","sexo":"MASCULINO","total_fallecidos":5613,"edad_promedio":65.59,"total_adultos_mayores":3748}
+{"departamento":"PIURA","sexo":"FEMENINO","total_fallecidos":4938,"edad_promedio":67.05,"total_adultos_mayores":3611}
+{"departamento":"JUNIN","sexo":"MASCULINO","total_fallecidos":4889,"edad_promedio":65.45,"total_adultos_mayores":3312}
+{"departamento":"ANCASH","sexo":"MASCULINO","total_fallecidos":4786,"edad_promedio":67.35,"total_adultos_mayores":3431}
+{"departamento":"AREQUIPA","sexo":"FEMENINO","total_fallecidos":4499,"edad_promedio":68.2,"total_adultos_mayores":3298}
+{"departamento":"LA LIBERTAD","sexo":"FEMENINO","total_fallecidos":4112,"edad_promedio":68.27,"total_adultos_mayores":3057}
+{"departamento":"CALLAO","sexo":"FEMENINO","total_fallecidos":3920,"edad_promedio":67.51,"total_adultos_mayores":2864}
+{"departamento":"LAMBAYEQUE","sexo":"FEMENINO","total_fallecidos":3551,"edad_promedio":67.2,"total_adultos_mayores":2607}
+{"departamento":"ICA","sexo":"FEMENINO","total_fallecidos":3529,"edad_promedio":66.97,"total_adultos_mayores":2485}
+{"departamento":"CUSCO","sexo":"MASCULINO","total_fallecidos":3206,"edad_promedio":65.84,"total_adultos_mayores":2187}
+{"departamento":"PUNO","sexo":"MASCULINO","total_fallecidos":3158,"edad_promedio":64.0,"total_adultos_mayores":2032}
+{"departamento":"CAJAMARCA","sexo":"MASCULINO","total_fallecidos":2988,"edad_promedio":66.76,"total_adultos_mayores":2102}
+{"departamento":"LORETO","sexo":"MASCULINO","total_fallecidos":2888,"edad_promedio":64.12,"total_adultos_mayores":1909}
+{"departamento":"JUNIN","sexo":"FEMENINO","total_fallecidos":2760,"edad_promedio":66.29,"total_adultos_mayores":1930}
+{"departamento":"ANCASH","sexo":"FEMENINO","total_fallecidos":2628,"edad_promedio":68.55,"total_adultos_mayores":1953}
+{"departamento":"UCAYALI","sexo":"MASCULINO","total_fallecidos":2121,"edad_promedio":63.12,"total_adultos_mayores":1365}
+{"departamento":"CUSCO","sexo":"FEMENINO","total_fallecidos":2116,"edad_promedio":68.28,"total_adultos_mayores":1577}
+{"departamento":"SAN MARTIN","sexo":"MASCULINO","total_fallecidos":2092,"edad_promedio":64.86,"total_adultos_mayores":1407}
+{"departamento":"HUANUCO","sexo":"MASCULINO","total_fallecidos":1883,"edad_promedio":66.53,"total_adultos_mayores":1346}
+{"departamento":"PUNO","sexo":"FEMENINO","total_fallecidos":1709,"edad_promedio":64.02,"total_adultos_mayores":1099}
+{"departamento":"CAJAMARCA","sexo":"FEMENINO","total_fallecidos":1644,"edad_promedio":68.2,"total_adultos_mayores":1193}
+{"departamento":"LORETO","sexo":"FEMENINO","total_fallecidos":1621,"edad_promedio":64.54,"total_adultos_mayores":1108}
+{"departamento":"AYACUCHO","sexo":"MASCULINO","total_fallecidos":1547,"edad_promedio":67.19,"total_adultos_mayores":1117}
+{"departamento":"TACNA","sexo":"MASCULINO","total_fallecidos":1536,"edad_promedio":64.38,"total_adultos_mayores":994}
+{"departamento":"UCAYALI","sexo":"FEMENINO","total_fallecidos":1191,"edad_promedio":62.83,"total_adultos_mayores":766}
+{"departamento":"MOQUEGUA","sexo":"MASCULINO","total_fallecidos":1164,"edad_promedio":68.02,"total_adultos_mayores":855}
+{"departamento":"SAN MARTIN","sexo":"FEMENINO","total_fallecidos":1163,"edad_promedio":65.53,"total_adultos_mayores":801}
+{"departamento":"TUMBES","sexo":"MASCULINO","total_fallecidos":1144,"edad_promedio":65.66,"total_adultos_mayores":782}
+{"departamento":"HUANUCO","sexo":"FEMENINO","total_fallecidos":1087,"edad_promedio":68.34,"total_adultos_mayores":826}
+{"departamento":"APURIMAC","sexo":"MASCULINO","total_fallecidos":1012,"edad_promedio":68.38,"total_adultos_mayores":736}
+{"departamento":"AMAZONAS","sexo":"MASCULINO","total_fallecidos":907,"edad_promedio":64.69,"total_adultos_mayores":592}
+{"departamento":"AYACUCHO","sexo":"FEMENINO","total_fallecidos":884,"edad_promedio":68.35,"total_adultos_mayores":643}
+{"departamento":"HUANCAVELICA","sexo":"MASCULINO","total_fallecidos":827,"edad_promedio":65.97,"total_adultos_mayores":567}
+{"departamento":"TACNA","sexo":"FEMENINO","total_fallecidos":748,"edad_promedio":65.83,"total_adultos_mayores":515}
+{"departamento":"APURIMAC","sexo":"FEMENINO","total_fallecidos":689,"edad_promedio":70.47,"total_adultos_mayores":527}
+{"departamento":"PASCO","sexo":"MASCULINO","total_fallecidos":678,"edad_promedio":62.2,"total_adultos_mayores":402}
+{"departamento":"TUMBES","sexo":"FEMENINO","total_fallecidos":630,"edad_promedio":66.32,"total_adultos_mayores":450}
+{"departamento":"MADRE DE DIOS","sexo":"MASCULINO","total_fallecidos":627,"edad_promedio":62.14,"total_adultos_mayores":373}
+{"departamento":"MOQUEGUA","sexo":"FEMENINO","total_fallecidos":559,"edad_promedio":68.22,"total_adultos_mayores":408}
+{"departamento":"AMAZONAS","sexo":"FEMENINO","total_fallecidos":503,"edad_promedio":65.12,"total_adultos_mayores":338}
+{"departamento":"HUANCAVELICA","sexo":"FEMENINO","total_fallecidos":475,"edad_promedio":67.71,"total_adultos_mayores":336}
+{"departamento":"PASCO","sexo":"FEMENINO","total_fallecidos":463,"edad_promedio":64.72,"total_adultos_mayores":305}
+{"departamento":"MADRE DE DIOS","sexo":"FEMENINO","total_fallecidos":266,"edad_promedio":59.88,"total_adultos_mayores":144}
+{"departamento":"LIMA METROPOLITANA","sexo":"MASCULINO","total_fallecidos":4,"edad_promedio":73.0,"total_adultos_mayores":4}
+{"departamento":"LIMA METROPOLITANA","sexo":"FEMENINO","total_fallecidos":4,"edad_promedio":88.75,"total_adultos_mayores":4}
+{"departamento":"MASCULINO","sexo":"MASCULINO","total_fallecidos":2,"edad_promedio":83.5,"total_adultos_mayores":2}
