@@ -305,7 +305,7 @@ A continuación se presentan las 4 gráficas generadas automáticamente por [`pl
 
 ---
 
-## 7. Estructura del Directorio y Artefactos de Entrega
+## 7. Estructura del Directorio y Despliegue
 
 La distribución completa de archivos del repositorio y del paquete de entrega final (`cc531-covid-ENTREGA-FINAL.zip`) sigue una arquitectura modular organizada por etapas de procesamiento:
 
@@ -366,3 +366,44 @@ spark-submit --class Step3_ML_Covid \
 # 5. Generación de Gráficas de Convergencia (PNG)
 python3 plot_losses.py
 ```
+
+## EVIDENCIA DEL PROCESO
+
+
+
+![alt text](<Captura de pantalla 2026-12-14 225426.png>)
+
+
+![alt text](<Captura de pantalla 2026-12-14 221736.png>)
+
+### Creacion de nodos:
+
+![alt text](<Captura de pantalla 2026-12-14 230035.png>)
+
+![alt text](<Captura de pantalla 2026-12-15 113324.png>)
+
+![alt text](<Captura de pantalla 2026-12-15 114228.png>)
+
+### Corrobación
+
+![alt text](<Captura de pantalla 2026-12-15 124300.png>)
+
+### Entrenamiento
+
+![alt text](<Captura de pantalla 2026-12-15 150204.png>)
+
+![alt text](<Captura de pantalla 2026-12-15 154229.png>)
+
+![alt text](<Captura de pantalla 2026-12-15 160030.png>)
+
+
+![alt text](<Captura de pantalla 2026-12-15 155117.png>)
+
+### Evidencia del proceso y trabajo nodo por nodo:
+
+![alt text](<Captura de pantalla 2026-12-15 150335.png>)
+
+### Evidencia de ejecución SQL y generación de artefactos
+*Figura: Validación en el nodo maestro (`hadoop@master`) del script `sql/consultas_analiticas.sql` (agregaciones y funciones de ventana sobre `fact_fallecidos_covid`) y verificación de los artefactos generados en `outputs/`: resultados SQL en JSON, logs de ejecución distribuida vs. single-node y métricas de convergencia (`training_losses.csv`).*
+
+![alt text](<Captura de pantalla 2026-12-15 160642.png>)
