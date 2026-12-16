@@ -62,8 +62,11 @@ El proyecto tiene como finalidad diseñar, implementar y validar un ecosistema c
 * **Volumen Procesado:** **220,918 registros** individuales validados (`20.48 MB` en formato CSV delimitado por `;`).
 * **Fuente:**  [https://www.datosabiertos.gob.pe/dataset/fallecidos-por-covid-19-ministerio-de-salud-minsa](https://www.datosabiertos.gob.pe/dataset/fallecidos-por-covid-19-ministerio-de-salud-minsa)
 
-
-La fecha de publicación/corte oficial (17 de marzo de 2024, FECHA_CORTE = 20240317) y una subsección breve con 3 referencias académicas/técnicas previas que hayan utilizado este dataset del MINSA (PCM/MINSA 2021 sobre criterios técnicos R.M. N° 095-2021-PCM, Ramírez-Soto & Ortega-Cáceres 2022, y Munayco et al. 2020).
+* **Fecha de Publicación y Corte:** Publicado originalmente en mayo de 2021 tras la actualización metodológica del Grupo de Trabajo Técnico del MINSA, con fecha de corte procesada al **17 de marzo de 2024** (`FECHA_CORTE = 20240317`).
+* **Investigaciones y Artículos Previos sobre este Dataset:**
+  1. **Ministerio de Salud (MINSA) & Presidencia del Consejo de Ministros (PCM) (2021):** *Criterios técnicos para actualizar la cifra de fallecidos por COVID-19 en el Perú* (R.M. N° 095-2021-PCM). Informe técnico que estandarizó los 7 criterios de clasificación (`CLASIFICACION_DEF`) contenidos en esta base de datos.
+  2. **Ramírez-Soto, M. C., & Ortega-Cáceres, G. (2022):** *Analysis of Excess All-Cause Mortality and COVID-19 Mortality in Peru: Observational Study*. *Tropical Medicine and Infectious Disease*, 7(3), 44. Estudio que empleó los registros abiertos del MINSA/SINADEF para evaluar la sobremortalidad por departamento, sexo y grupo etario.
+  3. **Munayco, C., Chowell, G., Tariq, A., Undurraga, E. A., & Mizumoto, K. (2020):** *Risk of death by age and gender from CoVID-19 in Peru during the first wave*. *Epidemiology & Infection*, 148, e280. Investigación basada en los registros abiertos del MINSA sobre letalidad estratificada por edad y sexo.
 
 ### 3.2. Proceso de Limpieza y Transformación (ELT)
 Para garantizar la integridad estadística antes del modelado predictivo, el pipeline ejecuta las siguientes reglas de calidad sobre la capa cruda:
