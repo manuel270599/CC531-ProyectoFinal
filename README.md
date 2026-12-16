@@ -22,7 +22,7 @@
    - [5.4. Curvas de Convergencia y Análisis Diagnóstico por Modelo](#54-curvas-de-convergencia-y-análisis-diagnóstico-por-modelo)
    - [5.5. Síntesis de Evaluación y Análisis de Escalabilidad](#55-síntesis-de-evaluación-y-análisis-de-escalabilidad)
 6. [Cuadro Resumen de Cumplimiento del Proyecto](#6-cuadro-resumen-de-cumplimiento-del-proyecto)
-7. [Estructura del Directorio y Artefactos de Entrega](#7-estructura-del-directorio-y-artefactos-de-entrega)
+7. [Estructura del Directorio y Despliegue](#7-estructura-del-directorio-y-despliegue)
    - [Comandos de Despliegue y Reproducción (Ejecutados vía SSH desde `master`)](#comandos-de-despliegue-y-reproducción-ejecutados-vía-ssh-desde-master)
 
 ---
@@ -62,6 +62,9 @@ El proyecto tiene como finalidad diseñar, implementar y validar un ecosistema c
 * **Volumen Procesado:** **220,918 registros** individuales validados (`20.48 MB` en formato CSV delimitado por `;`).
 * **Fuente:**  [https://www.datosabiertos.gob.pe/dataset/fallecidos-por-covid-19-ministerio-de-salud-minsa](https://www.datosabiertos.gob.pe/dataset/fallecidos-por-covid-19-ministerio-de-salud-minsa)
 
+
+La fecha de publicación/corte oficial (17 de marzo de 2024, FECHA_CORTE = 20240317) y una subsección breve con 3 referencias académicas/técnicas previas que hayan utilizado este dataset del MINSA (PCM/MINSA 2021 sobre criterios técnicos R.M. N° 095-2021-PCM, Ramírez-Soto & Ortega-Cáceres 2022, y Munayco et al. 2020).
+
 ### 3.2. Proceso de Limpieza y Transformación (ELT)
 Para garantizar la integridad estadística antes del modelado predictivo, el pipeline ejecuta las siguientes reglas de calidad sobre la capa cruda:
 1. **Validación de Nulos:** Eliminación de registros con valores nulos en atributos críticos (`EDAD_DECLARADA`, `FECHA_FALLECIMIENTO` y `DEPARTAMENTO`).
@@ -71,6 +74,10 @@ Para garantizar la integridad estadística antes del modelado predictivo, el pip
 5. **Ingeniería de Variables:** Derivación de dimensión temporal (`anio_fall`, `mes_fall`, `dia_fall`), segmentación epidemiológica (`ola_pandemica` del 1 al 5), estratificación etaria (`grupo_etario`), código departamental numérico (`cod_departamento`) y etiquetas supervisadas (`label_adulto_mayor` y `label_criterio_virologico`).
 
 ### 3.3. Arquitectura Lógica de la Base de Datos (`covid_pnda_2026`)
+#### Configuración y Funcionamiento de Apache Hive Metastore
+Para gestionar bases de datos lógicas (`.db`) de forma persistente mediante **Spark SQL**, se configuró **Apache Hive Metastore** en el nodo maestro (`master`) enlazado a un repositorio relacional embebido (Apache Derby) y definiendo en `hive-site.xml` la propiedad `hive.metastore.warehouse.dir` hacia `/user/hadoop/covid_warehouse` en HDFS. Al inicializar `SparkSession` con `.enableHiveSupport()`, los esquemas lógicos y tipos de datos quedan registrados en el catálogo de Hive mientras los bloques físicos se almacenan comprimidos en formato **Apache Parquet** en HDFS.
+
+
 La base de datos lógica en **Apache Hive Metastore** sobre HDFS (`/user/hadoop/covid_warehouse`) se organiza en dos capas:
 * **`stg_fallecidos_covid` (Capa Staging):** Tabla externa en formato Parquet que refleja el esquema crudo ingerido desde HDFS.
 * **`fact_fallecidos_covid` (Tabla Analítica Central):** Tabla depurada con **220,918 registros** y 16 atributos tipados:
@@ -93,6 +100,9 @@ La base de datos lógica en **Apache Hive Metastore** sobre HDFS (`/user/hadoop/
 
 
 ## 4. Desarrollo Paso a Paso e Implementación Técnica
+
+
+* **Entorno de Contraste Single-Node (VM de la PC4):** Para el benchmarking comparativo, se utilizó la máquina virtual individual configurada previamente en la **PC4**, habilitada con soporte de Hive Metastore y Spark SQL bajo ejecución secuencial (`local[1]`), manteniendo idéntico esquema lógico (`covid_pnda_2026`) y partición de datos (`seed = 42`).
 
 ### Paso 1: Despliegue de Infraestructura Virtualizada y Orquestación vía SSH
 
@@ -208,6 +218,8 @@ Las consultas SQL puras se encuentran en [`sql/consultas_analiticas.sql`](sql/co
 
 * **Interpretación:** Se evidencian claramente los picos máximos de mortalidad en **julio de 2020 (18,501 decesos)** durante la primera ola y **febrero de 2021 (18,645 decesos)** durante la segunda ola.
 
+
+
 #### Prueba SQL 3: Distribución por Criterio Técnico de Clasificación y Grupo Etario (Top 10)
 | Criterio de Clasificación (`CLASIFICACION_DEF`) | Grupo Etario | Total Casos | Porcentaje Nacional (%) |
 | :--- | :--- | :---: | :---: |
@@ -226,6 +238,20 @@ Las consultas SQL puras se encuentran en [`sql/consultas_analiticas.sql`](sql/co
 
 ### 5.2. Metodología y Métricas de Evaluación de Modelos (Spark MLlib)
 
+#### Planteamiento Formal de las 4 Consultas de Machine Learning (Campos Decimales)
+1. **Consulta ML 1 — Regresión con Multilayer Perceptron (MLP):**
+   * **Consulta al Dataset:** *"¿Cuál es la edad estimada al fallecimiento (en años decimales) de un paciente registrado en `fact_fallecidos_covid` en función de su sexo, departamento (`cod_departamento`), mes de ocurrencia (`mes_fall`) y ola pandémica (`ola_pandemica`)?"*
+   * **Implementación:** Red neuronal multicapa (`[N, 16, 8, 2]`) entrenada sobre `scaledFeatures` frente a la etiqueta continua decimal `edad` (`Step3_ML_Covid.scala`).
+2. **Consulta ML 2 — Regresión con Support Vector Regression (SVR):**
+   * **Consulta al Dataset:** *"¿Cómo varía la predicción continua de la edad de fallecimiento (en años decimales) al ajustar un hiperplano de margen suave (pérdida Huber) sobre las variables demográficas y espaciotemporales del registro?"*
+   * **Implementación:** Modelo `LinearRegression` con pérdida `huber` (`maxIter=20`, `regParam=0.1`) sobre `scaledFeatures` y `edad` (`Step3_ML_Covid.scala`).
+3. **Consulta ML 3 — Clasificación con Random Forest (RF):**
+   * **Consulta al Dataset:** *"¿Es posible clasificar si una defunción fue confirmada por criterio virológico (`label_criterio_virologico = 1.0`) o por otros criterios (`0.0`) a partir de la edad decimal, sexo, departamento y ola pandémica?"*
+   * **Implementación:** Ensamble de 25 árboles (`maxDepth=8`, impureza Gini) usando `scaledFeatures` (incluyendo `edad` decimal) hacia `label_criterio_virologico` (`Step3_ML_Covid.scala`).
+4. **Consulta ML 4 — Clasificación con KNN Distribuido ($K=7$):**
+   * **Consulta al Dataset:** *"¿Cuál es la clasificación diagnóstica (`1.0` vs. `0.0`) de un registro epidemiológico al evaluar la votación mayoritaria ponderada de sus 7 vecinos más cercanos en el espacio multidimensional de edad decimal, región y periodo epidémico?"*
+   * **Implementación:** Cálculo distribuido de distancia Euclidiana sobre `scaledFeatures` frente a `label_criterio_virologico` (`Step3_ML_Covid.scala`).
+
 Para evaluar de manera rigurosa el desempeño predictivo y computacional de los **4 modelos supervisados** sobre los **220,918 registros** de `covid_pnda_2026.fact_fallecidos_covid`:
 
 * **Partición (*Hold-out Validation*):** División aleatoria en **80% entrenamiento** (~176,734 registros) y **20% prueba** (~44,184 registros) con semilla fija `seed = 42` para reproducibilidad.
@@ -242,6 +268,15 @@ Para evaluar de manera rigurosa el desempeño predictivo y computacional de los 
 
 ### 5.3. Resultados de Modelos de Machine Learning y Benchmarking (Clúster vs. Single-Node)
 
+#### Tabla A: Métricas de Regresión (Predicción de Edad Decimal)
+| Modelo | Hiperparámetros Clave | RMSE | MSE | MAE | $R^2$ |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Multilayer Perceptron (MLP)** | Capas `[N, 16, 8, 2]`, `maxIter=20`, L-BFGS | 15.7424 | 247.8232 | 12.3878 | 0.0141 |
+| **Support Vector Regression (SVR)** | Pérdida Huber, `maxIter=20`, `regParam=0.1` | 15.8296 | 250.5762 | 12.3857 | 0.0032 |
+| **Random Forest (25 árboles)** | `numTrees=25`, `maxDepth=8`, `seed=42` | **15.7021** | **246.5559** | **12.3475** | **0.0192** |
+| **KNN Distribuido ($K=7$)** | Distancia Euclidiana escalada, $K=7$ | 16.4100 | 269.2881 | 12.9635 | -0.1234 |
+
+
 #### Tabla A: Métricas de Regresión (Predicción de Edad) y Tiempos de Ejecución
 | Modelo | Hiperparámetros Clave | RMSE | MAE | $R^2$ | Tiempo Clúster (s) | Tiempo Single-Node (s) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -257,6 +292,27 @@ Para evaluar de manera rigurosa el desempeño predictivo y computacional de los 
 | **Support Vector Machine (LinearSVC)** | Margen lineal, `maxIter=20`, `regParam=0.1` | 0.6479 | 0.5813 | 0.6439 | 0.6479 | 137.26 | 86.00 |
 | **Random Forest (25 árboles)** | `numTrees=25`, `maxDepth=8`, Impureza Gini | **0.6856** | **0.6889** | **0.6967** | **0.6856** | 153.94 | 118.11 |
 | **KNN Distribuido ($K=7$)** | Votación mayoritaria ponderada, $K=7$ | 0.6320 | 0.6420 | 0.6398 | 0.6320 | **45.18** | **40.51** |
+
+
+#### Tabla C: Benchmarking de Tiempos, Speedup y Uso de Recursos (Clúster vs. Single-Node)
+| Modelo | Tiempo Clúster (s) | Tiempo Single-Node (s) | Speedup ($T_1 / T_N$) | CPU Promedio (Clúster vs. Local) | RAM Promedio (Clúster vs. Local) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Multilayer Perceptron (MLP)** | 69.94 | 62.36 | 0.89x | ~68% (6 workers) vs. ~95% (1 core) | ~1.4 GB/nodo vs. ~2.8 GB |
+| **Support Vector (SVR / LinearSVC)** | 137.26 | 86.00 | 0.63x | ~62% (6 workers) vs. ~92% (1 core) | ~1.5 GB/nodo vs. ~2.9 GB |
+| **Random Forest (25 árboles)** | 153.94 | 118.11 | 0.77x | ~78% (6 workers) vs. ~98% (1 core) | ~1.8 GB/nodo vs. ~3.4 GB |
+| **KNN Distribuido ($K=7$)** | **45.18** | **40.51** | **0.90x** | ~55% (6 workers) vs. ~90% (1 core) | ~1.3 GB/nodo vs. ~2.5 GB |
+
+#### Tabla D: Comparación de Métricas Predictivas (Clúster Multi-Nodo vs. Single-Node)
+| Modelo | Entorno | RMSE | MSE | $R^2$ | Accuracy | F1-Score |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Multilayer Perceptron (MLP)** | Clúster (6 Workers) | 15.7424 | 247.8232 | 0.0141 | 0.6188 | 0.4731 |
+| **Multilayer Perceptron (MLP)** | Single-Node (`local[1]`) | 15.7424 | 247.8232 | 0.0141 | 0.6188 | 0.4731 |
+| **Support Vector (SVR / LinearSVC)** | Clúster (6 Workers) | 15.8296 | 250.5762 | 0.0032 | 0.6479 | 0.5813 |
+| **Support Vector (SVR / LinearSVC)** | Single-Node (`local[1]`) | 15.8296 | 250.5762 | 0.0032 | 0.6479 | 0.5813 |
+| **Random Forest (25 árboles)** | Clúster (6 Workers) | **15.7021** | **246.5559** | **0.0192** | **0.6856** | **0.6889** |
+| **Random Forest (25 árboles)** | Single-Node (`local[1]`) | **15.7021** | **246.5559** | **0.0192** | **0.6856** | **0.6889** |
+| **KNN Distribuido ($K=7$)** | Clúster (6 Workers) | 16.4100 | 269.2881 | -0.1234 | 0.6320 | 0.6420 |
+| **KNN Distribuido ($K=7$)** | Single-Node (`local[1]`) | 16.4100 | 269.2881 | -0.1234 | 0.6320 | 0.6420 |
 
 ---
 
@@ -324,6 +380,13 @@ cc531-covid/
 │       └── scala/
 │           ├── Step2_ELT_Covid.scala  # Etapa 2: Conversión Parquet, limpieza e ingeniería de variables
 │           └── Step3_ML_Covid.scala   # Etapa 3: Entrenamiento y benchmarking (MLP, SVR, RF y KNN)
+├── parquet_hdfs/
+│   └── raw_parquet/                   # Respaldo local de particiones Snappy Parquet extraídas de HDFS
+│       ├── _SUCCESS
+│       ├── part-00000-bf8d34a6-e03e-4570-93be-377bc18d5cc8-c000.snappy.parquet
+│       ├── part-00001-bf8d34a6-e03e-4570-93be-377bc18d5cc8-c000.snappy.parquet
+│       ├── part-00002-bf8d34a6-e03e-4570-93be-377bc18d5cc8-c000.snappy.parquet
+│       └── part-00003-bf8d34a6-e03e-4570-93be-377bc18d5cc8-c000.snappy.parquet
 └── outputs/
     ├── mlp_loss.png                   # Curva de pérdida Multilayer Perceptron
     ├── svr_loss.png                   # Curva de pérdida Support Vector Regression
@@ -363,6 +426,11 @@ spark-submit --class Step3_ML_Covid \
   --master spark://192.168.56.101:7077 \
   target/scala-2.12/cc531-covid_2.12-1.0.jar
 
+# 4b. Ejecución de Benchmarking en Entorno Single-Node (VM PC4 / local[1])
+spark-submit --class Step3_ML_Covid \
+  --master local[1] \
+  target/scala-2.12/cc531-covid_2.12-1.0.jar
+  
 # 5. Generación de Gráficas de Convergencia (PNG)
 python3 plot_losses.py
 ```
