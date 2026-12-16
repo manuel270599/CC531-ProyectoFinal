@@ -99,6 +99,33 @@ La base de datos lógica en **Apache Hive Metastore** sobre HDFS (`/user/hadoop/
 | `label_adulto_mayor` | `DOUBLE` | Indicador Binario | `1.0` si `edad >= 60`, `0.0` en caso contrario |
 | `label_criterio_virologico` | `DOUBLE` | **Target Clasificación** | `1.0` si el criterio es virológico, `0.0` en otro caso |
 
+
+
+
+```plaintext
+[HDFS: /user/hadoop/covid_raw/fallecidos_covid.csv]
+                        │
+                        ▼  (Extract & Load - Spark SQL)
+┌───────────────────────────────────────────────────────────┐
+│  stg_fallecidos_covid (Capa Staging - Esquema Crudo)      │
+└───────────────────────────────────────────────────────────┘
+                        │
+                        ▼  (Transform: Limpieza, Filtros, Olas, Labels)
+┌───────────────────────────────────────────────────────────┐
+│  fact_fallecidos_covid (Tabla Analítica Central - Parquet) │
+├───────────────────────────────────────────────────────────┤
+│  PK: uuid (STRING)                                        │
+│  Dim. Temporal: anio_fall, mes_fall, dia_fall, ola_pandemica│
+│  Dim. Demográfica: edad (Target Reg.), grupo_etario, sexo │
+│  Dim. Geográfica: departamento, provincia, distrito, ubigeo│
+│  Targets Binarios: label_adulto_mayor, label_criterio_virologico│
+└───────────────────────────────────────────────────────────┘
+                        │
+        ┌───────────────┴───────────────┐
+        ▼                               ▼
+[Consultas Spark SQL (JSON)]    [Pipelines Spark MLlib (MLP, SVR, RF, KNN)]
+```
+
 ---
 
 
@@ -140,6 +167,16 @@ subprocess.run(["hdfs", "dfs", "-put", "-f", LOCAL_CSV, "/user/hadoop/covid_raw/
 ```
 
 ---
+
+```py3
+[Portal PNDA - MINSA API] ──(HTTPS / CKAN)──► [step1_scraper_covid.py (Python)]
+                                                        │
+                                        (Descarga CSV: 220,918 filas)
+                                                        │
+                                                        ▼
+                                            [HDFS: /user/hadoop/covid_raw]
+                                             └── fallecidos_covid.csv
+```
 
 ### Paso 3: Pipeline ELT, Modelado Dimensional y Consultas SQL (`Step2_ELT_Covid.scala`)
 **Explicación General:** Una aplicación compilada en Scala lee el CSV crudo desde HDFS, aplica las reglas de calidad de datos, construye las variables derivadas, materializa las tablas en formato columnar Parquet dentro de la base de datos `covid_pnda_2026` y ejecuta las 3 consultas analíticas exportando los resultados en JSON.
